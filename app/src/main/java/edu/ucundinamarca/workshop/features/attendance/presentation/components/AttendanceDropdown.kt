@@ -10,7 +10,7 @@ import androidx.compose.ui.unit.dp
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AttendanceDropdown(
-    label: String,
+    label: String? = null,
     options: List<String>,
     selectedOption: String?,
     onOptionSelected: (String) -> Unit,
@@ -21,13 +21,15 @@ fun AttendanceDropdown(
     var expanded by remember { mutableStateOf(false) }
 
     Column(modifier = modifier.fillMaxWidth().padding(vertical = 8.dp)) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurface,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 4.dp)
-        )
+        if (!label.isNullOrBlank()){
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 4.dp)
+            )
+        }
         
         ExposedDropdownMenuBox(
             expanded = expanded,

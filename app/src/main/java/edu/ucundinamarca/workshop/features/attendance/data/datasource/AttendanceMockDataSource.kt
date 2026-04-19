@@ -18,11 +18,14 @@ private data class AttendanceFormMock(
 private data class AttendanceQuestionMock(
     val id: String,
     val label: String,
+    val descript: String? = null,
     val type: String,
     val isRequired: Boolean = true,
     val options: List<String> = emptyList(),
     val placeholder: String = "",
-    val validation: ValidationRuleMock? = null
+    val validation: ValidationRuleMock? = null,
+    val dependsOn: String? = null,
+    val optionsMap: Map<String, List<String>>? = null
 )
 
 @Serializable
@@ -51,10 +54,13 @@ class AttendanceMockDataSource {
                 AttendanceQuestion(
                     id = q.id,
                     label = q.label,
+                    descript = q.descript,
                     type = QuestionType.valueOf(q.type),
                     isRequired = q.isRequired,
                     options = q.options,
                     placeholder = q.placeholder,
+                    dependsOn = q.dependsOn,
+                    optionsMap = q.optionsMap,
                     validation = q.validation?.let { v ->
                         edu.ucundinamarca.workshop.features.attendance.domain.model.ValidationRule(
                             minLength = v.minLength,
