@@ -6,6 +6,7 @@ import edu.ucundinamarca.workshop.features.attendance.domain.model.AttendanceRes
 import edu.ucundinamarca.workshop.features.attendance.domain.usecase.GetAttendanceFormUseCase
 import edu.ucundinamarca.workshop.features.attendance.domain.usecase.SubmitAttendanceResponseUseCase
 import edu.ucundinamarca.workshop.features.attendance.presentation.state.AttendanceUiState
+import edu.ucundinamarca.workshop.features.attendance.presentation.screen.esVisible
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -35,7 +36,7 @@ class AttendanceViewModel @Inject constructor(
                         it.copy(
                             form = form, 
                             isLoading = false,
-                            answers = form.questions.associate { q -> q.id to "" }
+                            answers = emptyMap()
                         )
                     }
                 }.onFailure { e ->
@@ -70,7 +71,10 @@ class AttendanceViewModel @Inject constructor(
 
         // Dynamic Validation
         val errors = mutableMapOf<String, String>()
-        form.questions.forEach { question ->
+        val visible = form.questions.filter { q ->
+            esVisible(q, currentState.answers)
+        }
+        visible.forEach { question ->
             val answer = currentState.answers[question.id] ?: ""
             
             // 1. Required Check
@@ -111,6 +115,8 @@ class AttendanceViewModel @Inject constructor(
             // 1. Data Normalization & "Otro" Merging
             val finalAnswers = mutableMapOf<String, String>()
             currentState.answers.forEach { (key, value) ->
+                //si se ingresan respuestas vacias o en blanco, ignora al imprimir y continua
+                if (value.isBlank()) return@forEach
                 // Skip "_other" keys as they will be handled by their parent fields
                 if (key.endsWith("_other")) return@forEach
                 

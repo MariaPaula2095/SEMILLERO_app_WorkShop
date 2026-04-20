@@ -58,19 +58,21 @@
       "placeholder": "Selecciona tu modalidad"
     },
     {
-      "id": "full_name",
-      "label": "Nombre Completo",
+      "id": "maraton_group",
+      "label": "Nombre del grupo",
       "type": "TEXT",
-      "isRequired": true,
-      "placeholder": "Ej. Sandra Flores",
-      "validation": {
-        "minLength": 3,
-        "errorMessage": "El nombre debe tener al menos 3 caracteres"
-      }
+      "placeholder": "Escribe aquí"
     },
     {
-      "id": "document_number",
-      "label": "Número de Documento",
+      "id": "maraton_member1_name",
+      "label": "Nombre integrante 1",
+      "type": "TEXT",
+      "isRequired": true,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "maraton_member1_id",
+      "label": "DNI integrante 1",
       "type": "NUMBER",
       "isRequired": true,
       "placeholder": "Mínimo 6 dígitos",
@@ -81,8 +83,8 @@
       }
     },
     {
-      "id": "email",
-      "label": "Correo Electrónico",
+      "id": "maraton_member1_email",
+      "label": "Correo Electronico integrante 1",
       "type": "EMAIL",
       "isRequired": true,
       "placeholder": "usuario@ejemplo.com",
@@ -92,78 +94,370 @@
       }
     },
     {
-      "id": "security_concern_ia",
-      "label": "¿Qué tan preocupado/a estás por la seguridad de tus datos personales en IA?",
-      "type": "RADIO_GROUP",
+      "id": "maraton_member2_name",
+      "label": "Nombre integrante 2",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "maraton_member2_id",
+      "label": "DNI integrante 2",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },
+    {
+      "id": "maraton_member2_email",
+      "label": "Correo Electronico integrante 2",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },
+    {
+      "id": "maraton_member3_name",
+      "label": "Nombre integrante 3",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "maraton_member3_id",
+      "label": "DNI integrante 3",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },
+    {
+      "id": "maraton_member3_email",
+      "label": "Correo Electronico integrante 3",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },
+    {
+      "id": "talleres",
+      "label": "Selecciona el taller",
+      "type": "DROPDOWN",
       "isRequired": true,
       "options": [
-        "Muy preocupado/a",
-        "Algo preocupado/a",
-        "Poco preocupado/a",
-        "Nada preocupado/a"
+        "Taller 1:Microsoft M365 Copilot and Agents Primary Solution Play\n",
+        "Taller 2:Modelo Hibrido Adaptado con Sopote de IA Asistiva para Proyectos Logísticos\n",
+        "Taller 2:VibeE Coding: De la idea a la solución en minutos\n",
+        "Taller 3:Las Matemáticas Detrás del Aprendizaje Automático: Construyamos un Perceptrón en Excel\n",
+        "Taller 4:Despliegue de Ecosistemas de Realidad Aumentada sobre Estándares Web\n",
+        "Taller 5:Construyendo Apps Móviles Escalables Desde Cero\n",
+        "Taller 6:La Ciberseguridad en el Entorno Laboral\n",
+        "Taller 7:LA IA como Agente Transformados del Aprendizaje\n",
+        "Taller 8:Deepseek y la Revolución de los Modelos Libres: Democratizando la Inteligencia Artificial"
+      ],
+      "placeholder": "Selecciona un taller"
+    },
+    {
+      "id": "reto_member1_name",
+      "label": "Nombre integrante 1",
+      "type": "TEXT",
+      "isRequired": true,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member2_name",
+      "label": "Nombre integrante 2",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member3_name",
+      "label": "Nombre integrante 3",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member4_name",
+      "label": "Nombre integrante 4",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member5_name",
+      "label": "Nombre integrante 5",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member6_name",
+      "label": "Nombre integrante 6",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member7_name",
+      "label": "Nombre integrante 7",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member8_name",
+      "label": "Nombre integrante 8",
+      "type": "TEXT",
+      "isRequired": false,
+      "placeholder": "Escribe aquí"
+    },
+    {
+      "id": "reto_member1_id",
+      "label": "DNI integrante 1",
+      "type": "NUMBER",
+      "isRequired": true,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },
+    {
+      "id": "reto_member2_id",
+      "label": "DNI integrante 2",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member3_id",
+      "label": "DNI integrante 3",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member4_id",
+      "label": "DNI integrante 4",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member5_id",
+      "label": "DNI integrante 5",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member6_id",
+      "label": "DNI integrante 6",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member7_id",
+      "label": "DNI integrante 7",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },{
+      "id": "reto_member8_id",
+      "label": "DNI integrante 8",
+      "type": "NUMBER",
+      "isRequired": false,
+      "placeholder": "Mínimo 6 dígitos",
+      "validation": {
+        "minLength": 6,
+        "regex": "^[0-9]*$",
+        "errorMessage": "El documento debe tener al menos 6 dígitos y solo números"
+      }
+    },
+    {
+      "id": "reto_member1_email",
+      "label": "Correo Electronico integrante 1",
+      "type": "EMAIL",
+      "isRequired": true,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },
+    {
+      "id": "reto_member2_email",
+      "label": "Correo Electronico integrante 2",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },
+    {
+      "id": "reto_member3_email",
+      "label": "Correo Electronico integrante 3",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },{
+      "id": "reto_member4_email",
+      "label": "Correo Electronico integrante 4",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },{
+      "id": "reto_member5_email",
+      "label": "Correo Electronico integrante 5",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },{
+      "id": "reto_member6_email",
+      "label": "Correo Electronico integrante 6",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },{
+      "id": "reto_member7_email",
+      "label": "Correo Electronico integrante 7",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },{
+      "id": "reto_member8_email",
+      "label": "Correo Electronico integrante 8",
+      "type": "EMAIL",
+      "isRequired": false,
+      "placeholder": "usuario@ejemplo.com",
+      "validation": {
+        "regex": "^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+        "errorMessage": "Correo electrónico no válido"
+      }
+    },
+    {
+      "id": "general1",
+      "label": "Sobre la Soberanía de Datos y Conocimiento ",
+      "descript": "En un entorno translocal, ¿cuál es el riesgo ético más crítico para las comunidades de Cundinamarca al adoptar modelos de IA pre-entrenados por grandes potencias tecnológicas?",
+      "type": "DROPDOWN",
+      "options": [
+        "La falta de velocidad en la respuesta de los servidores.\n",
+        "El \"extractivismo de datos\", donde la información local se usa para enriquecer modelos globales sin retornar beneficios reales al territorio\n",
+        "Que las interfaces no estén traducidas correctamente a los modismos locales.\n",
+        "El alto costo de las licencias de uso de los modelos más avanzados."
       ]
     },
     {
-      "id": "trust_ia_companies",
-      "label": "¿Confías en que las empresas que desarrollan IA protejan adecuadamente tu información personal?",
-      "type": "RADIO_GROUP",
-      "isRequired": true,
+      "id": "general2",
+      "label": "El Vínculo Universidad-Sociedad",
+      "descript": "Bajo la filosofía institucional, ¿cómo debería validarse el \"uso ético\" de una solución de software basada en IA antes de ser implementada en un municipio? ",
+      "type": "DROPDOWN",
       "options": [
-        "Sí, completamente",
-        "Sí, en su mayoría",
-        "No estoy seguro/a",
-        "No, en su mayoría",
-        "No, en absoluto"
+        "Únicamente mediante pruebas técnicas de rendimiento y velocidad de procesamiento.\n",
+        "A través de un diálogo participativo con los actores locales para asegurar que la solución no vulnere derechos ni la identidad cultural de la zona.\n",
+        "Consultando exclusivamente con expertos internacionales en tecnología.\n",
+        "Verificando que cumpla con los estándares mínimos de marketing digital."
       ]
     },
     {
-      "id": "security_measures_importance",
-      "label": "¿Qué medidas de seguridad crees que son más importantes para proteger los datos en sistemas de IA?",
-      "type": "RADIO_GROUP",
-      "isRequired": true,
+      "id": "general3",
+      "label": "IA y Sostenibilidad Ambiental (Ética para la Vida) ",
+      "descript": "Considerando que la IA requiere un alto consumo energético y de agua para sus centros de datos, ¿qué factor debería considerar un desarrollador bajo el modelo de la universidad para una solución ética?",
+      "type": "DROPDOWN",
       "options": [
-        "Encriptación de datos",
-        "Autenticación multifactor",
-        "Auditorías de seguridad regulares",
-        "Políticas de privacidad claras",
-        "Desconozco este tema"
+        "Ignorar el costo ambiental, ya que el progreso tecnológico es la prioridad.\n",
+        "Buscar la eficiencia algorítmica para reducir la huella de carbono, priorizando tecnologías que no degraden el ecosistema local.\n",
+        "Utilizar siempre la IA más potente disponible, sin importar los recursos que consuma.\n",
+        "Delegar la responsabilidad ambiental a los proveedores de servicios en la nube."
       ]
     },
     {
-      "id": "online_services_safety",
-      "label": "¿Qué tan seguro/a te sientes utilizando servicios en línea que emplean IA?",
-      "type": "RADIO_GROUP",
-      "isRequired": true,
+      "id": "general4",
+      "label": "Translocalidad y Adaptabilidad Creativa ",
+      "descript": "Si una solución de software basada en IA para el control de cultivos fue exitosa en el valle de Ubaté, ¿qué implica éticamente llevarla (translocalizarla) a una comunidad pesquera en la costa? ",
+      "type": "DROPDOWN",
       "options": [
-        "Muy seguro/a",
-        "Algo seguro/a",
-        "Poco seguro/a",
-        "Nada seguro/a"
+        "Copiar y pegar el código fuente exactamente igual para ahorrar costos de desarrollo.\n",
+        "Un proceso de \"traducción social\" donde el algoritmo se ajusta a las necesidades, el lenguaje y las dinámicas económicas propias de la nueva comunidad.\n",
+        "Imponer la solución de Ubaté como el estándar que la otra comunidad debe seguir.\n",
+        "Solo cambiar el nombre del software y los colores de la interfaz."
       ]
     },
     {
-      "id": "ia_improves_security",
-      "label": "¿Crees que la IA puede ayudar a mejorar la seguridad informática?",
-      "type": "RADIO_GROUP",
-      "isRequired": true,
+      "id": "general5",
+      "label": "El Rol de la Transmodernidad en el Código",
+      "descript": "¿Cómo se refleja la Transmodernidad en la programación de una IA que busca soluciones para el mundo real?",
+      "type": "DROPDOWN",
       "options": [
-        "Sí, significativamente",
-        "Sí, en cierta medida",
-        "No estoy seguro/a",
-        "No, en su mayoría",
-        "No, en absoluto"
-      ]
-    },
-    {
-      "id": "security_education_importance",
-      "label": "¿Qué tan importante crees que es la educación sobre seguridad informática en el contexto de la IA para las futuras generaciones?",
-      "type": "RADIO_GROUP",
-      "isRequired": true,
-      "options": [
-        "Muy importante",
-        "Importante",
-        "Poco importante",
-        "Nada importante"
+        "En la capacidad de la IA para aprender solo de datos científicos y académicos, excluyendo opiniones populares.\n",
+        "En el diseño de algoritmos que reconozcan y valoren la diversidad de saberes (populares, académicos y ancestrales) para resolver problemas complejos.\n",
+        "En el uso de lenguajes de programación que sean tendencia global, independientemente de su utilidad local.\n",
+        "En la automatización total de las decisiones humanas para evitar el error."
       ]
     }
   ]

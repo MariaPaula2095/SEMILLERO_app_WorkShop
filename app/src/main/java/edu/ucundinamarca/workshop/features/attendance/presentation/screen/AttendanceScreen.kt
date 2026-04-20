@@ -20,8 +20,25 @@ import edu.ucundinamarca.workshop.features.attendance.presentation.components.At
 import edu.ucundinamarca.workshop.features.attendance.presentation.components.AttendanceTextField
 import edu.ucundinamarca.workshop.features.attendance.presentation.viewmodel.AttendanceViewModel
 import edu.ucundinamarca.workshop.shared.presentation.components.WorkshopAppBar
+import edu.ucundinamarca.workshop.features.attendance.domain.model.AttendanceQuestion
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 @OptIn(ExperimentalMaterial3Api::class)
+
+fun esVisible(q: AttendanceQuestion, answers: Map<String, String>): Boolean {
+    val modalidad = answers["modality"]
+
+    return when {
+        q.id.startsWith("maraton") -> modalidad == "Maratón de programación"
+        q.id.startsWith("reto") -> modalidad == "Reto"
+        q.id.startsWith("general") -> modalidad in listOf("Maratón de programación", "Reto")
+        q.id == "talleres" -> modalidad == "Talleres"
+        else -> true
+    }
+}
+
 @Composable
 fun AttendanceScreen(
     onBack: () -> Unit,
@@ -114,13 +131,35 @@ fun AttendanceScreen(
                         }
                     }
 
-                    items(form.questions) { question ->
+                    val preguntasVisibles = form.questions.filter { q ->
+                        esVisible(q, uiState.answers)
+                    }
+                    items(preguntasVisibles) { question ->
+                        var expanded by remember(question.id) { mutableStateOf(false) }
                         val answer = uiState.answers[question.id] ?: ""
-                        
+
+                        Column {
+                            Text(
+                                text = question.label,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            if (!question.descript.isNullOrBlank()) {
+                                Text(
+                                    text = if (expanded) "Ocultar contexto" else "Ver contexto",
+                                    modifier = Modifier.clickable { expanded = !expanded }
+                                )
+
+                                if (expanded) {
+                                    Text(question.descript)
+                                }
+                            }
+
                         when (question.type) {
                             QuestionType.TEXT, QuestionType.EMAIL, QuestionType.NUMBER -> {
                                 AttendanceTextField(
-                                    label = question.label,
+                                    label = null,
                                     value = answer,
                                     onValueChange = { viewModel.onAnswerChange(question.id, it) },
                                     placeholder = question.placeholder,
@@ -134,7 +173,7 @@ fun AttendanceScreen(
                             }
                             QuestionType.RADIO_GROUP -> {
                                 AttendanceRadioGroup(
-                                    label = question.label,
+                                    label = null,
                                     options = question.options,
                                     selectedOption = answer,
                                     onOptionSelected = { viewModel.onAnswerChange(question.id, it) },
@@ -144,14 +183,14 @@ fun AttendanceScreen(
                             QuestionType.DROPDOWN -> {
                                 Column {
                                     AttendanceDropdown(
-                                        label = question.label,
+                                        label = null,
                                         options = question.options,
                                         selectedOption = answer,
                                         onOptionSelected = { viewModel.onAnswerChange(question.id, it) },
                                         placeholder = question.placeholder,
                                         errorMessage = uiState.errors[question.id]
                                     )
-                                    
+
                                     // Handle "Otro" selection
                                     if (answer == "Otro") {
                                         AttendanceTextField(
@@ -165,6 +204,7 @@ fun AttendanceScreen(
                                 }
                             }
                         }
+                            }
                     }
 
                     item {
